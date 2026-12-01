@@ -4,7 +4,7 @@ A bar icon and keyboard panel for Omarchy users who run, or want to run, a Freen
 
 ![The Freenet panel open from the bar](preview.png)
 
-The listing image uses a sample peer id and the documentation address 203.0.113.10. It shows the Aegis tile and the Explorer switch. Peers and hosted contracts start collapsed.
+The listing image uses a sample peer id and the documentation address 203.0.113.10. The title is Freenet Explorer. It shows the app tiles, the Aegis tile, and the Explorer switch. Peers and hosted contracts start collapsed.
 
 ## At a glance
 

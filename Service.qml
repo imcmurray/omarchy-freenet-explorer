@@ -66,7 +66,7 @@ trap 'rm -f -- "$tmp"' EXIT
 cat > "$tmp" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Freenet
+Name=Freenet Explorer
 Comment=Local entry point for this machine's Freenet peer, its apps, and Freenet Explorer
 Exec=omarchy-shell io.mcmurray.freenet-explorer open
 Icon=$icon

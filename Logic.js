@@ -20,12 +20,12 @@ function statusLine(nodeUp, explorerUp, hosted) {
 
 function tooltipText(nodeUp, explorerUp, hosted) {
   if (!nodeUp)
-    return "Freenet · node down";
+    return "Freenet Explorer · node down";
   if (!explorerUp)
-    return "Freenet · node up, explorer stopped";
+    return "Freenet Explorer · node up, explorer stopped";
   if (hosted >= 0)
-    return "Freenet · " + hosted + " hosted";
-  return "Freenet · explorer running";
+    return "Freenet Explorer · " + hosted + " hosted";
+  return "Freenet Explorer · explorer running";
 }
 
 function glyphState(nodeUp, explorerUp) {

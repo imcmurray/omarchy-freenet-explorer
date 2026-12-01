@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "io.mcmurray.freenet-explorer",
-  "name": "Freenet",
-  "version": "0.1.0",
+  "name": "Freenet Explorer",
+  "version": "0.1.1",
   "author": "Ian McMurray",
   "license": "MIT",
   "description": "Bar entry point for the local Freenet peer, its apps, and Freenet Explorer.",
@@ -12,7 +12,7 @@
     "barWidget": "BarWidget.qml"
   },
   "barWidget": {
-    "displayName": "Freenet",
+    "displayName": "Freenet Explorer",
     "description": "Local peer, its apps, and Freenet Explorer. Click to open.",
     "category": "Network",
     "aliases": ["freenet", "explorer", "aegis"],

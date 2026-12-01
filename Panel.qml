@@ -925,7 +925,7 @@ Item {
             PanelHero {
               id: hero
               width: parent.width
-              title: "Freenet"
+              title: "Freenet Explorer"
               meta: root.heroMeta
               detail: ""
               foreground: root.foreground

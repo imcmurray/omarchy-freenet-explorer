@@ -224,10 +224,10 @@ Three states, each visually distinct:
 
 Tooltip (the `BarIconButton.tooltipText`, which is the hover text):
 
-- node down: `Freenet · node down`
-- node up, explorer stopped: `Freenet · node up, explorer stopped`
-- both running, count known: `Freenet · N hosted`
-- both running, count unknown: `Freenet · explorer running`
+- node down: `Freenet Explorer · node down`
+- node up, explorer stopped: `Freenet Explorer · node up, explorer stopped`
+- both running, count known: `Freenet Explorer · N hosted`
+- both running, count unknown: `Freenet Explorer · explorer running`
 
 Click toggles the popup. Do not start or stop anything on a bare left click.
 
@@ -395,7 +395,7 @@ The menu's Apps rows come from `DesktopEntries`
 `plugins/menu/Menu.qml` `mergeAppRows`). A `.desktop` file in
 `~/.local/share/applications/` shows up there, and in the dock app grid
 opened by SUPER+ALT+SPACE (`omarchy-shell omarchy.dock apps`). That is the
-launcher entry. Searching "Freenet" from the menu finds it via
+launcher entry. Searching "Freenet Explorer" from the menu finds it via
 the desktop `Name` and `Keywords`.
 
 Okomart (`b.okomart`, `~/.config` is not where it lives; the pattern is in
@@ -415,7 +415,7 @@ lacks the marker `X-Freenet-Explorer-Managed=true`.
 ```ini
 [Desktop Entry]
 Type=Application
-Name=Freenet
+Name=Freenet Explorer
 Comment=Local entry point for this machine's Freenet peer, its apps, and Freenet Explorer
 Exec=omarchy-shell io.mcmurray.freenet-explorer open
 Icon=<plugin dir>/icon.svg
@@ -446,7 +446,7 @@ Do not install a Hyprland binding. Document this example in the README,
 matching `~/.config/hypr/bindings.lua`:
 
 ```lua
-o.bind("SUPER + CTRL + F", "Freenet", "omarchy-shell io.mcmurray.freenet-explorer open")
+o.bind("SUPER + CTRL + F", "Freenet Explorer", "omarchy-shell io.mcmurray.freenet-explorer open")
 ```
 
 ## Security

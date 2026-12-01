@@ -423,11 +423,11 @@ for (const s of ["not json", "", "{}", "null", "5", "[]", '{"node":null}', '{"no
   '{"node":{"hosted":1e999}}', '{"node":{"hosted":null}}', '{"total":{"n":4}}'])
   eq("parse " + JSON.stringify(s), L.parseHosted(s), -1);
 const dot = "·";
-eq("tip down", L.tooltipText(false, false, -1), `Freenet ${dot} node down`);
-eq("tip explorer without node", L.tooltipText(false, true, 3), `Freenet ${dot} node down`);
-eq("tip node only", L.tooltipText(true, false, -1), `Freenet ${dot} node up, explorer stopped`);
-eq("tip hosted", L.tooltipText(true, true, 12), `Freenet ${dot} 12 hosted`);
-eq("tip running", L.tooltipText(true, true, -1), `Freenet ${dot} explorer running`);
+eq("tip down", L.tooltipText(false, false, -1), `Freenet Explorer ${dot} node down`);
+eq("tip explorer without node", L.tooltipText(false, true, 3), `Freenet Explorer ${dot} node down`);
+eq("tip node only", L.tooltipText(true, false, -1), `Freenet Explorer ${dot} node up, explorer stopped`);
+eq("tip hosted", L.tooltipText(true, true, 12), `Freenet Explorer ${dot} 12 hosted`);
+eq("tip running", L.tooltipText(true, true, -1), `Freenet Explorer ${dot} explorer running`);
 eq("glyph down", L.glyphState(false, false), "down");
 eq("glyph explorer without node", L.glyphState(false, true), "down");
 eq("glyph undefined", L.glyphState(undefined, undefined), "down");
@@ -607,7 +607,7 @@ done
 for m in start stop open status; do
   t "C21 README IPC $m" has_line README.md "omarchy-shell io.mcmurray.freenet-explorer $m"
 done
-t "C21 keybinding line" has_line README.md 'o.bind("SUPER + CTRL + F", "Freenet", "omarchy-shell io.mcmurray.freenet-explorer open")'
+t "C21 keybinding line" has_line README.md 'o.bind("SUPER + CTRL + F", "Freenet Explorer", "omarchy-shell io.mcmurray.freenet-explorer open")'
 t "C21 install pipe is not a shell fence" awk '
   /^```(bash|sh|shell)$/ { fence=1; next }
   /^```/ { fence=0; next }
@@ -630,7 +630,7 @@ apps="$work/desk home/.local/share/applications"
 desk=$apps/io.mcmurray.freenet-explorer.desktop
 icon='/opt/plug in/$(touch pwned)/icon.svg'
 write() { (cd "$work" && bash -c "$write_script" freenet-explorer-desktop "$desk" "$icon"); }
-printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=Freenet' \
+printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=Freenet Explorer' \
   "Comment=Local entry point for this machine's Freenet peer, its apps, and Freenet Explorer" \
   'Exec=omarchy-shell io.mcmurray.freenet-explorer open' "Icon=$icon" 'Terminal=false' \
   'Categories=Network;' 'Keywords=freenet;explorer;aegis;' 'X-Freenet-Explorer-Managed=true' >"$work/desk.want"

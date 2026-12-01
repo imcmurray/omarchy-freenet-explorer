@@ -1,4 +1,4 @@
-# Freenet for Omarchy
+# Freenet Explorer for Omarchy
 
 A bar icon and keyboard panel for Omarchy users who run, or want to run, a Freenet node on their own machine.
 
@@ -23,7 +23,7 @@ The glyph refreshes every 10 seconds:
 
 Left-click the glyph to open the panel.
 
-The name on the bar and in the launcher is Freenet. Plugin id: `io.mcmurray.freenet-explorer`. License: [MIT](LICENSE). The id stays, so an install that already uses it keeps working. The Aegis tile icon is Material Symbols Outlined `encrypted_add`, Apache-2.0, Google, kept in `aegis.svg`.
+The name on the bar and in the launcher is Freenet Explorer. Plugin id: `io.mcmurray.freenet-explorer`. License: [MIT](LICENSE). The id stays, so an install that already uses it keeps working. The Aegis tile icon is Material Symbols Outlined `encrypted_add`, Apache-2.0, Google, kept in `aegis.svg`.
 
 ## Requirements
 
@@ -180,14 +180,14 @@ omarchy-shell shell summon io.mcmurray.freenet-explorer
 
 ## Launcher
 
-While the plugin is enabled, its service keeps `~/.local/share/applications/io.mcmurray.freenet-explorer.desktop`. "Freenet" then appears in the SUPER+SPACE menu and the SUPER+ALT+SPACE app grid. A file at that path that the plugin did not write is left alone.
+While the plugin is enabled, its service keeps `~/.local/share/applications/io.mcmurray.freenet-explorer.desktop`. "Freenet Explorer" then appears in the SUPER+SPACE menu and the SUPER+ALT+SPACE app grid. A file at that path that the plugin did not write is left alone.
 
 ## Example keybinding
 
 Not installed by the plugin. To add one, put this in `~/.config/hypr/bindings.lua`:
 
 ```lua
-o.bind("SUPER + CTRL + F", "Freenet", "omarchy-shell io.mcmurray.freenet-explorer open")
+o.bind("SUPER + CTRL + F", "Freenet Explorer", "omarchy-shell io.mcmurray.freenet-explorer open")
 ```
 
 ## Uninstall

@@ -23,7 +23,7 @@ The glyph refreshes every 10 seconds:
 
 Left-click the glyph to open the panel.
 
-The name on the bar and in the launcher is Freenet Explorer. Plugin id: `io.mcmurray.freenet-explorer`. License: [MIT](LICENSE). The id stays, so an install that already uses it keeps working. The Aegis tile icon is Material Symbols Outlined `encrypted_add`, Apache-2.0, Google, kept in `aegis.svg`.
+The name on the bar and in the launcher is Freenet Explorer. Plugin id: `io.mcmurray.freenet-explorer`. License: [MIT](LICENSE). The id stays, so an install that already uses it keeps working. The Aegis tile icon is Material Symbols Outlined `encrypted_add`, Apache-2.0, Google, kept in `aegis.svg`. Recipients get that license in [`aegis.svg.license`](aegis.svg.license).
 
 ## Requirements
 

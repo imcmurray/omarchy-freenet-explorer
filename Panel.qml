@@ -200,14 +200,15 @@ Item {
         var place = places[i]
         if (!place || !Logic.placeUrl(place.path))
           continue
-        if (Logic.appMark(place.label) === "aegis")
+        var trustedAegis = Logic.isConfiguredAegis(place.path, aegisPath)
+        if (trustedAegis)
           sawAegis = true
         push("apps", "Apps", {
-          kind: "place",
-          label: Logic.oneLine(place.label),
-          detail: place.detail || "",
+          kind: trustedAegis ? "aegis" : "place",
+          label: trustedAegis ? "Aegis" : Logic.oneLine(place.label),
+          detail: trustedAegis ? "Password manager" : (place.detail || ""),
           path: place.path,
-          copy: Logic.placeUrl(place.path),
+          copy: trustedAegis ? Logic.aegisLaunchUrl(aegisPath) : Logic.placeUrl(place.path),
           actionable: true
         })
       }
@@ -732,7 +733,8 @@ Item {
       required property int index
       readonly property bool highlighted: modelData.actionable && root.current === modelData.index
       readonly property string markName: modelData.kind === "explorerApp" ? "explorer"
-        : (modelData.kind === "peerApp" ? "peer" : Logic.appMark(modelData.label))
+        : (modelData.kind === "peerApp" ? "peer"
+        : (modelData.kind === "aegis" ? "aegis" : Logic.appMark(modelData.label)))
       readonly property string localSvg: markName === "aegis" ? "aegis.svg"
         : (markName === "explorer" ? "icon.svg" : "")
       readonly property string letter: Logic.monogram(modelData.label)

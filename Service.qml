@@ -218,7 +218,7 @@ rm -f -- "$target"
   function fetchDashboard() {
     if (dashboard.pending || !root.nodeUp || root.panelsOpen <= 0)
       return
-    dashboard.run(["curl", "-sS", "--max-time", "2", "--max-filesize", "262144", "--fail", "--proto", "=http", Logic.PEER_UI_URL])
+    dashboard.run(["curl", "-sS", "--max-time", "2", "--max-filesize", "262144", "--fail", "--proto", "=http", "--noproxy", "127.0.0.1", Logic.PEER_UI_URL])
   }
 
   function requestRefresh() {
@@ -329,7 +329,7 @@ rm -f -- "$target"
     onDone: code => {
       root.explorerUp = code === 0
       if (code === 0)
-        summary.run(["curl", "-sS", "--max-time", "2", "--max-filesize", "65536", "--fail", "--proto", "=http", Logic.SUMMARY_URL])
+        summary.run(["curl", "-sS", "--max-time", "2", "--max-filesize", "65536", "--fail", "--proto", "=http", "--noproxy", "127.0.0.1", Logic.SUMMARY_URL])
       else {
         root.hosted = -1
         root.kept = -1

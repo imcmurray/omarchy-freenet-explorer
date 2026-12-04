@@ -161,12 +161,15 @@ while IFS= read -r u; do
   esac
 done < <(grep -ohE "http://[^\"' )]*" "${qml_js[@]}")
 t "C9 api/summary present" grep -qF 'api/summary' "${qml_js[@]}"
-t "C9 exact curl argv" has Service.qml '["curl", "-sS", "--max-time", "2", "--max-filesize", "65536", "--fail", "--proto", "=http", Logic.SUMMARY_URL]'
-t "C9 exact dashboard curl argv" has Service.qml '["curl", "-sS", "--max-time", "2", "--max-filesize", "262144", "--fail", "--proto", "=http", Logic.PEER_UI_URL]'
+t "C9 exact curl argv" has Service.qml '["curl", "-sS", "--max-time", "2", "--max-filesize", "65536", "--fail", "--proto", "=http", "--noproxy", "127.0.0.1", Logic.SUMMARY_URL]'
+t "C9 exact dashboard curl argv" has Service.qml '["curl", "-sS", "--max-time", "2", "--max-filesize", "262144", "--fail", "--proto", "=http", "--noproxy", "127.0.0.1", Logic.PEER_UI_URL]'
 t "C9 no contract icon fetch" no grep -qE 'sandboxPageUrl|iconUrlFromPage|iconFetch|localIconUrl' Service.qml Panel.qml Logic.js
 # Real calls only: Panel.qml shows the node installer command as display text.
 curl_calls=$(grep -hE "[\"']curl[\"']" "${qml_js[@]}" || true)
 t "C9 no -L/--location/-X/-H/--data on curl calls" no grep -qE -- '"(-L|--location|-X|-H|--header|--data[a-z-]*)"' <<<"$curl_calls"
+t "C9 aegis identity is the configured path" has Panel.qml 'Logic.isConfiguredAegis(place.path, aegisPath)'
+t "C9 aegis icon follows the tile kind" has Panel.qml 'modelData.kind === "aegis" ? "aegis"'
+t "C9 dashboard label does not claim aegis" no has Panel.qml 'appMark(place.label) === "aegis"'
 for ep in fetch regather auto keep unkeep mine; do
   t "C10 no /api/$ep" no grep -qF -- "/api/$ep" "${code[@]}"
 done
@@ -553,9 +556,12 @@ eq("mark mail", L.appMark("Freenet Mail"), "mail");
 eq("mark delta", L.appMark("Delta"), "delta");
 eq("mark ghost", L.appMark("Ghostkey Identity Vault"), "ghost");
 eq("mark site", L.appMark("freenet.org"), "freenet");
-eq("mark aegis", L.appMark("Aegis"), "aegis");
+eq("mark aegis label", L.appMark("Aegis"), "");
 eq("mark unknown", L.appMark("Something Else"), "");
 const aegisPath = "/v1/contract/web/" + contractKey + "/";
+eq("configured aegis", L.isConfiguredAegis(aegisPath, "  http://127.0.0.1:7509" + aegisPath + "\n"), true);
+eq("other contract is not aegis", L.isConfiguredAegis("/v1/contract/web/2222222222222222/", aegisPath), false);
+eq("label is not an aegis path", L.isConfiguredAegis("Aegis", aegisPath), false);
 eq("aegis path", L.aegisContractPath("  http://127.0.0.1:7509" + aegisPath + "\n"), aegisPath);
 eq("aegis url", L.aegisLaunchUrl(aegisPath), "http://127.0.0.1:7509" + aegisPath);
 eq("aegis empty", L.aegisLaunchUrl(""), "");

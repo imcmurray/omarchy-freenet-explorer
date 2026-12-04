@@ -133,7 +133,7 @@ Freenet is a peer-to-peer network. This computer runs one peer. Other peers are 
 
 The peer UI at http://127.0.0.1:7509/ is the node's own dashboard. App tiles come from that dashboard's Freenet Links list, and each one opens only on `127.0.0.1:7509`. The panel does not invent contract ids. If this node does not list an app, that tile is not shown. [Freenet Explorer](https://github.com/freenet/freenet-explorer) and the peer UI are this machine's own pages, so they are shown beside that list.
 
-Aegis is the password manager. The tile is shown when the node is connected and `~/.config/freenet/aegis-web.path` holds the web-container path this peer serves, so Aegis runs in Freenet mode. The GitHub Pages site stays a browser vault: this peer refuses its websocket. The vault delegate is registered on the peer, once, by Aegis itself. This plugin does not register it, and the tile does not add `register=1`.
+Aegis is the password manager. The tile is shown when the node is connected and `~/.config/freenet/aegis-web.path` holds the web-container path this peer serves, so Aegis runs in Freenet mode. That path is the only thing that wears the Aegis icon. A name in the dashboard list does not. The GitHub Pages site stays a browser vault: this peer refuses its websocket. The vault delegate is registered on the peer, once, by Aegis itself. This plugin does not register it, and the tile does not add `register=1`.
 
 Freenet Explorer is the local index at http://127.0.0.1:8787/. The switch at the bottom starts and stops that user service. Kept files belong to the explorer.
 
@@ -212,7 +212,7 @@ o.bind("SUPER + CTRL + F", "Freenet Explorer", "omarchy-shell io.mcmurray.freene
 The plugin must not weaken Freenet or Freenet Explorer.
 
 - It never listens on a port, never proxies 8787 or 7509, never changes the firewall, and never passes the explorer a port or bind address.
-- Its only HTTP request to the explorer is a GET of `http://127.0.0.1:8787/api/summary` with the default Host header, a two-second limit, and a 64 KiB cap.
+- Its only HTTP request to the explorer is a GET of `http://127.0.0.1:8787/api/summary` with the default Host header, a two-second limit, a 64 KiB cap, and `--noproxy 127.0.0.1`. The dashboard GET uses the same proxy exclusion. An HTTP proxy cannot see or answer either poll.
 - While a popup is open and port 7509 accepts a connection, it also GETs `http://127.0.0.1:7509/` and reads the peer count, the Freenet Links names, the peer table, and the hosting table. It does not follow redirects, other hosts, or any other link. Contract tiles use a built-in mark or a monogram. The plugin does not download a contract icon body and does not give a contract URL to an image loader. A place opens only as `http://127.0.0.1:7509/v1/contract/web/<id>/` from that list. A peer opens only as `http://127.0.0.1:7509/peer/<address>` and a hosted contract only as `http://127.0.0.1:7509/contract/<key>`. Aegis opens only as `http://127.0.0.1:7509/v1/contract/web/<id>/`, and only when `~/.config/freenet/aegis-web.path` contains that path. The plugin does not open the GitHub Pages site. The Freenet Explorer tile opens only `http://127.0.0.1:8787/`. The Peer UI tile and the hosted count open only `http://127.0.0.1:7509/`.
 - It never calls the explorer endpoints that make the node act.
 - It never shows contract bytes or kept-file contents. Place names are plain text taken from that link list. It shows a count and runs local commands.

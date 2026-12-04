@@ -154,10 +154,17 @@ function aegisLaunchUrl(path) {
   return clean ? ("http://127.0.0.1:7509" + clean) : "";
 }
 
+// The Aegis icon is not chosen from a dashboard label. The configured
+// contract path is the only identity that may wear it.
+function isConfiguredAegis(placePath, configured) {
+  var want = aegisContractPath(configured);
+  if (!want || typeof placePath !== "string" || !CONTRACT_PATH.test(placePath))
+    return false;
+  return placePath === want;
+}
+
 function appMark(label) {
   var name = String(label || "").toLowerCase();
-  if (name.indexOf("aegis") >= 0)
-    return "aegis";
   if (name.indexOf("atlas") >= 0)
     return "atlas";
   if (name.indexOf("river") >= 0)

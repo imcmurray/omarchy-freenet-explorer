@@ -251,9 +251,13 @@ Exit 0 means the port accepted. The same command with `8787` is the explorer
 probe. Never probe any other host.
 
 When 8787 is up, and only then, GET `http://127.0.0.1:8787/api/summary`
-with a two-second timeout, a 64 KiB cap, and `--noproxy 127.0.0.1`. The
-dashboard GET uses that same exclusion. curl must not inherit `http_proxy`
-or `all_proxy` for these two loopback polls. curl's default `Host: 127.0.0.1:8787` is one of
+with a two-second timeout, a 64 KiB cap, `--disable` as curl's first
+argument, and `--noproxy 127.0.0.1`. The dashboard GET uses those same
+arguments. `--disable` must be first so curl does not read `~/.curlrc` or
+`$CURL_HOME/.curlrc`. A config file can set `connect-to`, `resolve`, or
+`unix-socket` and send the connection somewhere other than the URL host.
+`--disable` does not turn off `http_proxy` or `all_proxy`, so
+`--noproxy 127.0.0.1` stays. curl's default `Host: 127.0.0.1:8787` is one of
 the three hosts the explorer allows (`127.0.0.1:8787`, `localhost:8787`,
 `[::1]:8787` in `explorer/server.py`). Do not set a different Host. Do not
 follow a redirect to another host. Read `node.hosted` only. That field is

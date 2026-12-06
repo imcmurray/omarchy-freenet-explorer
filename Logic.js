@@ -163,6 +163,24 @@ function isConfiguredAegis(placePath, configured) {
   return placePath === want;
 }
 
+// A dashboard link can copy the words "Aegis" and "Password manager".
+// Only the configured contract may use this title and subtitle.
+function aegisTile() {
+  return {
+    label: "Aegis",
+    detail: "Configured on this machine"
+  };
+}
+
+// Every other app tile says it came from this node's dashboard. The prefix
+// stays when the note copies the trusted subtitle.
+function dashboardPlaceDetail(note) {
+  var fact = oneLine(note || "");
+  if (!fact)
+    return "From this node";
+  return oneLine("From this node · " + fact);
+}
+
 function appMark(label) {
   var name = String(label || "").toLowerCase();
   if (name.indexOf("atlas") >= 0)

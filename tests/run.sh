@@ -161,8 +161,8 @@ while IFS= read -r u; do
   esac
 done < <(grep -ohE "http://[^\"' )]*" "${qml_js[@]}")
 t "C9 api/summary present" grep -qF 'api/summary' "${qml_js[@]}"
-t "C9 exact curl argv" has Service.qml '["curl", "-sS", "--max-time", "2", "--max-filesize", "65536", "--fail", "--proto", "=http", "--noproxy", "127.0.0.1", Logic.SUMMARY_URL]'
-t "C9 exact dashboard curl argv" has Service.qml '["curl", "-sS", "--max-time", "2", "--max-filesize", "262144", "--fail", "--proto", "=http", "--noproxy", "127.0.0.1", Logic.PEER_UI_URL]'
+t "C9 exact curl argv" has Service.qml '["curl", "--disable", "-sS", "--max-time", "2", "--max-filesize", "65536", "--fail", "--proto", "=http", "--noproxy", "127.0.0.1", Logic.SUMMARY_URL]'
+t "C9 exact dashboard curl argv" has Service.qml '["curl", "--disable", "-sS", "--max-time", "2", "--max-filesize", "262144", "--fail", "--proto", "=http", "--noproxy", "127.0.0.1", Logic.PEER_UI_URL]'
 t "C9 no contract icon fetch" no grep -qE 'sandboxPageUrl|iconUrlFromPage|iconFetch|localIconUrl' Service.qml Panel.qml Logic.js
 # Real calls only: Panel.qml shows the node installer command as display text.
 curl_calls=$(grep -hE "[\"']curl[\"']" "${qml_js[@]}" || true)
@@ -170,6 +170,9 @@ t "C9 no -L/--location/-X/-H/--data on curl calls" no grep -qE -- '"(-L|--locati
 t "C9 aegis identity is the configured path" has Panel.qml 'Logic.isConfiguredAegis(place.path, aegisPath)'
 t "C9 aegis icon follows the tile kind" has Panel.qml 'modelData.kind === "aegis" ? "aegis"'
 t "C9 dashboard label does not claim aegis" no has Panel.qml 'appMark(place.label) === "aegis"'
+t "C9 trusted aegis presentation" has Panel.qml 'Logic.aegisTile()'
+t "C9 dashboard places are marked from this node" has Panel.qml 'Logic.dashboardPlaceDetail(place.detail)'
+t "C9 no shared password-manager subtitle" no has Panel.qml 'Password manager'
 for ep in fetch regather auto keep unkeep mine; do
   t "C10 no /api/$ep" no grep -qF -- "/api/$ep" "${code[@]}"
 done
@@ -568,6 +571,12 @@ eq("aegis empty", L.aegisLaunchUrl(""), "");
 eq("aegis pages", L.aegisLaunchUrl("https://imcmurray.github.io/Aegis/?mode=freenet&ws=127.0.0.1:7509"), "");
 eq("aegis query", L.aegisLaunchUrl(aegisPath + "?register=1"), "");
 eq("aegis other host", L.aegisLaunchUrl("http://127.0.0.1:8787" + aegisPath), "");
+eq("aegis tile label", L.aegisTile().label, "Aegis");
+eq("aegis tile detail", L.aegisTile().detail, "Configured on this machine");
+eq("place detail marked", L.dashboardPlaceDetail("Password manager"), "From this node · Password manager");
+eq("place detail copies trusted subtitle", L.dashboardPlaceDetail(L.aegisTile().detail) !== L.aegisTile().detail, true);
+eq("place detail empty", L.dashboardPlaceDetail(""), "From this node");
+eq("place detail prefix survives a long note", L.dashboardPlaceDetail("A".repeat(180)).indexOf("From this node · ") === 0, true);
 eq("monogram", L.monogram("Atlas"), "A");
 eq("monogram empty", L.monogram(""), "");
 eq("monogram symbol", L.monogram("—"), "");

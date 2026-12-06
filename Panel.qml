@@ -203,21 +203,25 @@ Item {
         var trustedAegis = Logic.isConfiguredAegis(place.path, aegisPath)
         if (trustedAegis)
           sawAegis = true
+        // The configured path keeps a fixed title and subtitle. Every other
+        // contract keeps its dashboard name and is marked as from this node.
+        var trusted = trustedAegis ? Logic.aegisTile() : null
         push("apps", "Apps", {
-          kind: trustedAegis ? "aegis" : "place",
-          label: trustedAegis ? "Aegis" : Logic.oneLine(place.label),
-          detail: trustedAegis ? "Password manager" : (place.detail || ""),
+          kind: trusted ? "aegis" : "place",
+          label: trusted ? trusted.label : Logic.oneLine(place.label),
+          detail: trusted ? trusted.detail : Logic.dashboardPlaceDetail(place.detail),
           path: place.path,
-          copy: trustedAegis ? Logic.aegisLaunchUrl(aegisPath) : Logic.placeUrl(place.path),
+          copy: trusted ? Logic.aegisLaunchUrl(aegisPath) : Logic.placeUrl(place.path),
           actionable: true
         })
       }
       var aegisUrl = Logic.aegisLaunchUrl(aegisPath)
       if (!sawAegis && aegisUrl) {
+        var configured = Logic.aegisTile()
         push("apps", "Apps", {
           kind: "aegis",
-          label: "Aegis",
-          detail: "Password manager",
+          label: configured.label,
+          detail: configured.detail,
           copy: aegisUrl,
           actionable: true
         })

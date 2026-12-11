@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Effects
 import QtQuick.Window
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Logic.js" as Logic
 
@@ -23,8 +24,8 @@ Item {
   property bool peersOpen: false
   property bool hostedOpen: false
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
   readonly property color dim: Qt.darker(foreground, 1.55)
   readonly property color track: Util.alpha(foreground, 0.14)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
@@ -955,7 +956,7 @@ Item {
                   implicitWidth: hostPillText.implicitWidth + Style.space(10)
                   implicitHeight: hostPillText.implicitHeight + Style.space(4)
                   color: "transparent"
-                  borderSpec: Border.controlSpec(hot ? "hover-cursor" : "normal", hero.foreground, Color.accent)
+                  borderSpec: Border.controlSpec(hot ? "hover-cursor" : "normal", hero.foreground, Commons.Color.accent)
                   radius: Style.cornerRadius
 
                   Text {

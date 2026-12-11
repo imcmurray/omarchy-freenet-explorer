@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Logic.js" as Logic
 
@@ -19,8 +20,10 @@ BarWidget {
   readonly property bool explorerUp: service ? service.explorerUp === true : false
   readonly property int hosted: service ? service.hosted : -1
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // A left or right bar is a thin column. The slot takes the bar thickness
+  // on the cross axis, and the icon stays on the edge that does not move.
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   function lookupService(tick) {
     var shell = root.bar ? root.bar.shell : null
@@ -95,7 +98,14 @@ BarWidget {
 
   BarIconButton {
     id: button
-    anchors.fill: parent
+    // Cross axis stays centered in the bar thickness. Along the bar the icon
+    // sits on fixedEdge, which is the edge that stays put when the slot grows.
+    anchors.horizontalCenter: root.vertical || root.fixedEdge === "center" ? root.horizontalCenter : undefined
+    anchors.verticalCenter: !root.vertical || root.fixedEdge === "center" ? root.verticalCenter : undefined
+    anchors.left: !root.vertical && root.fixedEdge === "start" ? root.left : undefined
+    anchors.right: !root.vertical && root.fixedEdge === "end" ? root.right : undefined
+    anchors.top: root.vertical && root.fixedEdge === "start" ? root.top : undefined
+    anchors.bottom: root.vertical && root.fixedEdge === "end" ? root.bottom : undefined
     bar: root.bar
     tooltipText: Logic.tooltipText(root.nodeUp, root.explorerUp, root.hosted)
     onPressed: function(mouseButton) {
@@ -113,9 +123,9 @@ BarWidget {
         height: Style.space(16)
 
         readonly property string mode: Logic.glyphState(root.nodeUp, root.explorerUp)
-        readonly property color foreground: (root.bar && (root.bar.foreground || root.bar.barForeground)) || Color.bar.text
+        readonly property color foreground: (root.bar && (root.bar.foreground || root.bar.barForeground)) || Commons.Color.bar.text
         readonly property color tint: mode === "running" ? foreground
-          : mode === "nodeOnly" ? Color.urgent
+          : mode === "nodeOnly" ? Commons.Color.urgent
           : Qt.rgba(foreground.r, foreground.g, foreground.b, 0.4)
 
         onModeChanged: requestPaint()

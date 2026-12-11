@@ -141,13 +141,9 @@ The plugin does not install Freenet, publish a website, or register a delegate.
 
 ## Freenet node
 
-The explorer needs a Freenet node. The Linux install, from https://freenet.org/quickstart/, is the command on that page:
+The explorer needs a Freenet node. Install the Rust node from https://freenet.org/quickstart/. The AUR package named `freenet` is the old Java client and must not be used. The plugin does not download or run an installer.
 
-```text
-curl -fsSL https://freenet.org/install.sh | sh
-```
-
-This is information only: the plugin never runs it. When that installer's `freenet.service` **user** unit is present, the panel offers "Start Freenet node". A binary with no user unit is explained in the panel, with links to the quickstart and the uninstall page. The panel does not start a system service and does not invent an install command of its own.
+When that installer's `freenet.service` **user** unit is present, the panel offers "Start Freenet node". A binary with no user unit is explained in the panel, with links to the quickstart and the uninstall page. The panel does not start a system service.
 
 For a server there is also a Docker image: https://freenet.org/quickstart/docker/. The panel does not mention Docker and does not run it.
 

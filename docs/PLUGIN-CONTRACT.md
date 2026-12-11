@@ -124,11 +124,13 @@ import qs.Ui
 `qs.Commons` and `qs.Ui` resolve from `/usr/share/omarchy/shell`
 (`Commons/qmldir`, `Ui/qmldir`). Theme colors come from the `Color` singleton
 in `Commons/Color.qml`, which reloads `theme/colors.toml` and `theme/shell.toml`
-when the theme changes. Use these, not a private palette:
+when the theme changes. Qt 6.12 also defines `QtQuick.Color`, so a bare
+`Color` name is ambiguous. Import the module as `Commons` and use these,
+not a private palette:
 
-- `Color.foreground`, `Color.background`, `Color.accent`, `Color.urgent`, `Color.muted`
-- `Color.popups.background`, `Color.popups.text`, `Color.popups.border`
-- `Color.bar.text`, `Color.bar.active`
+- `Commons.Color.foreground`, `Commons.Color.background`, `Commons.Color.accent`, `Commons.Color.urgent`, `Commons.Color.muted`
+- `Commons.Color.popups.background`, `Commons.Color.popups.text`, `Commons.Color.popups.border`
+- `Commons.Color.bar.text`, `Commons.Color.bar.active`
 - the bar host's `bar.foreground` / `bar.barForeground` for the glyph, so the
   icon matches the bar rather than the popup
 
@@ -218,9 +220,9 @@ Three states, each visually distinct:
 
 | State | Meaning | Glyph |
 | --- | --- | --- |
-| node down | TCP connect to `127.0.0.1:7509` failed | dim, `Color.muted` or about 0.4 opacity |
-| node up, explorer stopped | 7509 accepts, `127.0.0.1:8787` does not | `Color.urgent` or `Color.bar.active` |
-| both running | 7509 and 8787 accept | full `bar.foreground`, or `Color.accent` if the bar foreground is the accent |
+| node down | TCP connect to `127.0.0.1:7509` failed | dim, `Commons.Color.muted` or about 0.4 opacity |
+| node up, explorer stopped | 7509 accepts, `127.0.0.1:8787` does not | `Commons.Color.urgent` or `Commons.Color.bar.active` |
+| both running | 7509 and 8787 accept | full `bar.foreground`, or `Commons.Color.accent` if the bar foreground is the accent |
 
 Tooltip (the `BarIconButton.tooltipText`, which is the hover text):
 
